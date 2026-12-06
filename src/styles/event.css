@@ -1,0 +1,15 @@
+event-card {
+    background-color: white;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+event-category {
+    color: gray;
+}
+
+event-time {
+    color:green;
+    font-weight: bold;
+}
+
