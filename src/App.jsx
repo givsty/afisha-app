@@ -33,6 +33,7 @@ function App() {
                 {eventList.length > 0 ? (
                     <>
                         <h1>Afisha - ближайшие мероприятия - {currentEvents.length}</h1>
+                        <p>Показано: {currentEvents.length} из {eventList.length}</p>
                         <EventList
                             events={currentEvents}
                             isFavoriteToggle={isFavoriteToggle}
