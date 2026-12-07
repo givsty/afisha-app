@@ -13,6 +13,7 @@ function App() {
     const sortOptions = [
         {value : 'all', label: 'Все'},
         {value : 'favorite', label: 'Избранное'},
+        {value: 'test', label: 'Тест'},
         ...categories.map(category => ({ value: category, label: category }))
     ]
 
@@ -29,16 +30,19 @@ function App() {
     return (
         <div className="container">
             <div className="content">
-                <>  
-                    <h1>Afisha - ближайшие мероприятия - {currentEvents.length}</h1> 
-                    {currentEvents ?  <EventList
-                        events={currentEvents}
-                        isFavoriteToggle={isFavoriteToggle}
-                        sortEvents={sortEvents}
-                        sortOptions={sortOptions}
-                    /> : <h2>Нет мероприятий</h2>}
-                   
-                </>
+                {eventList.length > 0 ? (
+                    <>
+                        <h1>Afisha - ближайшие мероприятия - {currentEvents.length}</h1>
+                        <EventList
+                            events={currentEvents}
+                            isFavoriteToggle={isFavoriteToggle}
+                            sortEvents={sortEvents}
+                            sortOptions={sortOptions}
+                        />
+                    </>
+                ) : (
+                    <h1>Нет мероприятий</h1>
+                )}
             </div>
         </div>  
     )
