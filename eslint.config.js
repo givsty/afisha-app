@@ -1,4 +1,5 @@
 import js from '@eslint/js'
+import stylistic from '@stylistic/eslint-plugin'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
@@ -17,8 +18,14 @@ export default defineConfig([
             globals: globals.browser,
             parserOptions: { ecmaFeatures: { jsx: true } },
         },
+        plugins: {
+            '@stylistic': stylistic,
+        },
         rules: {
-            indent: ['error', 4],
+            '@stylistic/indent': ['error', 4],
+            '@stylistic/jsx-first-prop-new-line': ['error', 'multiline'],
+            '@stylistic/jsx-max-props-per-line': ['error', { maximum: { single: 2, multi: 1 } }],
+            '@stylistic/jsx-closing-bracket-location': ['error', 'line-aligned'],
         },
     },
 ])
