@@ -5,9 +5,10 @@ import './App.css'
 
 function App() {
     const [eventList, setEventList] = useState(events)
-    const [sortCategoryEventList, setSortCategoryEventList] = useState(events)
-    const countEvents = eventList.length
-    const categories = [...new Set(sortCategoryEventList.map(event => event.category))]
+    const [selectedSort, setSelectedSort] = useState('all')
+    const categories = [...new Set(events.map(event => event.category))]
+    
+    const sortEvents = (sort) => setSelectedSort(sort)
 
     const sortOptions = [
         {value : 'all', label: 'Все'},
@@ -19,20 +20,25 @@ function App() {
         setEventList(eventList.map(event => event.id === id ? {...event, isFavorite: !event.isFavorite}: event))
     }
 
-    const sortEvents = (sort) => {
-        setEventList([...eventList].filter(e => e.category === sort))
-    }
+    const currentEvents = eventList.filter(event =>{
+        if(selectedSort === 'all') return true
+        if(selectedSort === 'favorite') return event.isFavorite === true
+        return event.category === selectedSort
+    }) 
 
     return (
         <div className="container">
             <div className="content">
-                {countEvents ? ( 
-                    <>  
-                        <h1>Afisha - ближайшие мероприятия - {countEvents}</h1> 
-                        <EventList events={eventList} isFavoriteToggle={isFavoriteToggle} sortEvents={sortEvents} sortOptions={sortOptions}/>
-                    </>) 
-                    : 
-                    <h1>Нет мероприятий</h1>}
+                <>  
+                    <h1>Afisha - ближайшие мероприятия - {currentEvents.length}</h1> 
+                    {currentEvents ?  <EventList
+                        events={currentEvents}
+                        isFavoriteToggle={isFavoriteToggle}
+                        sortEvents={sortEvents}
+                        sortOptions={sortOptions}
+                    /> : <h2>Нет мероприятий</h2>}
+                   
+                </>
             </div>
         </div>  
     )

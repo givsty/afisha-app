@@ -6,7 +6,11 @@ export default function EventList ({events, isFavoriteToggle, sortEvents,sortOpt
         <div className="event-block">
             <>
                 <FavoriteFilter sortEvents={sortEvents} sortOptions={sortOptions}/>
-                {events.map((event) => <EventCard key={event.id} {...event} isFavoriteToggle={isFavoriteToggle}/>)}
+                {events.map((event) => <EventCard
+                    key={event.id}
+                    {...event}
+                    isFavoriteToggle={isFavoriteToggle}
+                />)}
             </>
         </div>
     )
