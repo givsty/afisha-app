@@ -2,10 +2,11 @@ import EventCard from './EventCard'
 import EventForm from './EventForm'
 import FavoriteFilter from './FavoriteFilter'
 
-export default function EventList ({events, isFavoriteToggle, sortEvents, sortOptions, eventValue, addEvents, handleSubmit}) {
+export default function EventList ({events, isFavoriteToggle, sortEvents, sortOptions, eventValue, addEvents, handleSubmit, errors}) {
     return (
         <div className="event-block">
             <EventForm
+                errors={errors}
                 eventValue={eventValue}
                 addEvents={addEvents}
                 handleSubmit={handleSubmit}

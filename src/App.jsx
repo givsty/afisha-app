@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import EventList from './components/EventList'
 import { events } from './data/events'
+import { validateForm } from './utils/validation'
 import './App.css'
 
 function App() {
     const [eventList, setEventList] = useState(events)
     const [selectedSort, setSelectedSort] = useState('all')
+    const [errors, setErrors] = useState({})
     const [eventValue, setEventValue] = useState({
         id: 0,
         title: '',
@@ -41,8 +43,13 @@ function App() {
     }
 
     const handleSubmit = (event) => {
-        const title = eventValue.title.trim()
         event.preventDefault()
+        const currentErrors = validateForm(eventValue)
+        const title = eventValue.title.trim()
+        setErrors(currentErrors)
+
+        if (Object.keys(currentErrors).length > 0) return
+
         if (title === '' || eventValue <= 3) return
         const newEvent = {
             ...eventValue,
@@ -66,6 +73,7 @@ function App() {
                         <h1>Afisha - ближайшие мероприятия - {currentEvents.length}</h1>
                         <p>Показано: {currentEvents.length} из {eventList.length}</p>
                         <EventList
+                            errors={errors}
                             eventValue={eventValue}
                             handleSubmit={handleSubmit}
                             addEvents={addEvents}

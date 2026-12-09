@@ -1,6 +1,6 @@
-export default function EventForm({eventValue, addEvents, handleSubmit}) {
+export default function EventForm({eventValue, addEvents, handleSubmit, errors}) {
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="form">
             <input 
                 name="title"
                 onChange={addEvents}
@@ -8,6 +8,11 @@ export default function EventForm({eventValue, addEvents, handleSubmit}) {
                 value={eventValue.title}
                 placeholder="Заголовок"
             />
+            {errors.title && (
+                <p>
+                    {errors.title}
+                </p>
+            )}
             <input 
                 name="date"
                 onChange={addEvents}
@@ -15,6 +20,11 @@ export default function EventForm({eventValue, addEvents, handleSubmit}) {
                 value={eventValue.date}
                 placeholder="Дата"
             />
+            {errors.date && (
+                <p>
+                    {errors.date}
+                </p>
+            )}
             <input 
                 name="location"
                 onChange={addEvents}
@@ -22,6 +32,11 @@ export default function EventForm({eventValue, addEvents, handleSubmit}) {
                 value={eventValue.location}
                 placeholder="Локация"
             />
+            {errors.location && (
+                <p>
+                    {errors.location}
+                </p>
+            )}
             <input 
                 name="category"
                 onChange={addEvents}
