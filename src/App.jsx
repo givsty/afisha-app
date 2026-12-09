@@ -1,11 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import EventList from './components/EventList'
+import EventForm from './components/EventForm'
+import FavoriteFilter from './components/FavoriteFilter'
 import { events } from './data/events'
 import { validateForm } from './utils/validation'
+import { getUsers } from './utils/api'
 import './App.css'
+import OrganizationList from './components/OrganizationList'
 
 function App() {
     const [eventList, setEventList] = useState(events)
+    const [organizers, setOrganizers] = useState([])
     const [selectedSort, setSelectedSort] = useState('all')
     const [errors, setErrors] = useState({})
     const initialEventValue = {
@@ -21,6 +26,12 @@ function App() {
     const categories = [...new Set(events.map(event => event.category))]
     
     const sortEvents = (sort) => setSelectedSort(sort)
+
+    useEffect(() => {
+        getUsers()
+            .then(users => setOrganizers(users))
+            .catch(error => console.log(error.message))
+    }, [])
 
     const sortOptions = [
         {value : 'all', label: 'Все'},
@@ -74,16 +85,22 @@ function App() {
                     <>
                         <h1>Afisha - ближайшие мероприятия - {currentEvents.length}</h1>
                         <p>Показано: {currentEvents.length} из {eventList.length}</p>
-                        <EventList
-                            errors={errors}
-                            eventValue={eventValue}
-                            handleSubmit={handleSubmit}
-                            addEvents={addEvents}
-                            events={currentEvents}
-                            isFavoriteToggle={isFavoriteToggle}
-                            sortEvents={sortEvents}
-                            sortOptions={sortOptions}
-                        />
+                        <div className="wrapper-content">
+                            <div className="event-controls">
+                                <EventForm
+                                    errors={errors}
+                                    eventValue={eventValue}
+                                    handleSubmit={handleSubmit}
+                                    addEvents={addEvents}
+                                />
+                                <FavoriteFilter sortEvents={sortEvents} sortOptions={sortOptions} />
+                            </div>
+                            <EventList
+                                events={currentEvents}
+                                isFavoriteToggle={isFavoriteToggle}
+                            />
+                            <OrganizationList organizers={organizers}/>
+                        </div>
                     </>
                 ) : (
                     <h1>Нет мероприятий</h1>
