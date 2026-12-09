@@ -4,7 +4,13 @@ export default function OrganizationList({organizers, isLoadingOrganizers, error
     return (
         <div className="organization-block">
             <h2>Организаторы</h2>
-            {isLoadingOrganizers ? 'Загрузка...' : errorsApi ? <button onClick={retryResponse}>Повторить</button> :
+            {isLoadingOrganizers ? 'Загрузка...' : errorsApi ?
+                <>
+                    <h3>
+                        {errorsApi}
+                    </h3> 
+                    <button onClick={retryResponse}>Повторить</button>
+                </> :
                 organizers.map(value => <OrganizationCard value={value} key={value.id}/>)}
         </div>
     )
