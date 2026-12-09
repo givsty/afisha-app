@@ -6,6 +6,15 @@ import './App.css'
 function App() {
     const [eventList, setEventList] = useState(events)
     const [selectedSort, setSelectedSort] = useState('all')
+    const [eventValue, setEventValue] = useState({
+        id: 0,
+        title: '',
+        date: '',
+        location: '',
+        category: '',
+        description: '',
+        isFavorite: false,
+    })
     const categories = [...new Set(events.map(event => event.category))]
     
     const sortEvents = (sort) => setSelectedSort(sort)
@@ -19,6 +28,28 @@ function App() {
 
     const isFavoriteToggle = (id) => {
         setEventList(eventList.map(event => event.id === id ? {...event, isFavorite: !event.isFavorite}: event))
+    }
+
+    const addEvents = (e) => {
+        const {name, value} = e.target
+
+        setEventValue(previous => ({
+            ...previous,
+            [name]: value,
+        }))
+        e.preventDefault()
+    }
+
+    const handleSubmit = (event) => {
+        const title = eventValue.title.trim()
+        event.preventDefault()
+        if (title === '' || eventValue <= 3) return
+        const newEvent = {
+            ...eventValue,
+            title,
+            id: crypto.randomUUID(),
+        }
+        setEventList([...eventList, newEvent])
     }
 
     const currentEvents = eventList.filter(event =>{
@@ -35,6 +66,9 @@ function App() {
                         <h1>Afisha - ближайшие мероприятия - {currentEvents.length}</h1>
                         <p>Показано: {currentEvents.length} из {eventList.length}</p>
                         <EventList
+                            eventValue={eventValue}
+                            handleSubmit={handleSubmit}
+                            addEvents={addEvents}
                             events={currentEvents}
                             isFavoriteToggle={isFavoriteToggle}
                             sortEvents={sortEvents}

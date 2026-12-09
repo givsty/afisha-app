@@ -1,0 +1,42 @@
+export default function EventForm({eventValue, addEvents, handleSubmit}) {
+    return (
+        <form onSubmit={handleSubmit}>
+            <input 
+                name="title"
+                onChange={addEvents}
+                type="text"
+                value={eventValue.title}
+                placeholder="Заголовок"
+            />
+            <input 
+                name="date"
+                onChange={addEvents}
+                type="text"
+                value={eventValue.date}
+                placeholder="Дата"
+            />
+            <input 
+                name="location"
+                onChange={addEvents}
+                type="text"
+                value={eventValue.location}
+                placeholder="Локация"
+            />
+            <input 
+                name="category"
+                onChange={addEvents}
+                type="text"
+                value={eventValue.category}
+                placeholder="Категория"
+            />
+            <input 
+                name="description"
+                onChange={addEvents}
+                type="text"
+                value={eventValue.description}
+                placeholder="Описание"
+            />
+            <button>Добавить</button>
+        </form>
+    )
+}
