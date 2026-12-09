@@ -8,7 +8,7 @@ function App() {
     const [eventList, setEventList] = useState(events)
     const [selectedSort, setSelectedSort] = useState('all')
     const [errors, setErrors] = useState({})
-    const [eventValue, setEventValue] = useState({
+    const initialEventValue = {
         id: 0,
         title: '',
         date: '',
@@ -16,7 +16,8 @@ function App() {
         category: '',
         description: '',
         isFavorite: false,
-    })
+    }
+    const [eventValue, setEventValue] = useState(initialEventValue)
     const categories = [...new Set(events.map(event => event.category))]
     
     const sortEvents = (sort) => setSelectedSort(sort)
@@ -57,6 +58,7 @@ function App() {
             id: crypto.randomUUID(),
         }
         setEventList([...eventList, newEvent])
+        setEventValue(initialEventValue)
     }
 
     const currentEvents = eventList.filter(event =>{
