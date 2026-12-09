@@ -10,9 +10,12 @@ import OrganizationList from './components/OrganizationList'
 
 function App() {
     const [eventList, setEventList] = useState(events)
+    const [isLoadingOrganizers, setIsLoadingOrganizers] = useState(true)
+    const [errorsApi, setErrorsApi] = useState('')
     const [organizers, setOrganizers] = useState([])
     const [selectedSort, setSelectedSort] = useState('all')
     const [errors, setErrors] = useState({})
+    const [requestAttempt, setRequestAttempt] = useState(0)
     const initialEventValue = {
         id: 0,
         title: '',
@@ -30,8 +33,9 @@ function App() {
     useEffect(() => {
         getUsers()
             .then(users => setOrganizers(users))
-            .catch(error => console.log(error.message))
-    }, [])
+            .catch(error => setErrorsApi(error.message))
+            .finally(()=> setIsLoadingOrganizers(false))
+    }, [requestAttempt])
 
     const sortOptions = [
         {value : 'all', label: 'Все'},
@@ -76,7 +80,13 @@ function App() {
         if(selectedSort === 'all') return true
         if(selectedSort === 'favorite') return event.isFavorite === true
         return event.category === selectedSort
-    }) 
+    })
+
+    const retryResponse = () =>{
+        setErrorsApi('')
+        setIsLoadingOrganizers(true)
+        setRequestAttempt(attempt => attempt + 1)
+    }
 
     return (
         <div className="container">
@@ -99,7 +109,12 @@ function App() {
                                 events={currentEvents}
                                 isFavoriteToggle={isFavoriteToggle}
                             />
-                            <OrganizationList organizers={organizers}/>
+                            <OrganizationList
+                                retryResponse={retryResponse}
+                                organizers={organizers}
+                                isLoadingOrganizers={isLoadingOrganizers}
+                                errorsApi={errorsApi}
+                            />
                         </div>
                     </>
                 ) : (
