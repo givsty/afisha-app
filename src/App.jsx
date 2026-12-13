@@ -30,7 +30,6 @@ function AppContent() {
     const categories = [...new Set(events.map(event => event.category))]
     
     const sortEvents = (sort) => setSelectedSort(sort)
-    const firstEvent = eventList[0]
     
     useEffect(() => {
         getUsers()
@@ -84,16 +83,7 @@ function AppContent() {
         <div className="container">
             <nav aria-label="Основная навигация">
                 <Link to="/">Главная</Link>
-                {' · '}
                 <Link to="/favorites">Избранное</Link>
-                {firstEvent && (
-                    <>
-                        {' · '}
-                        <Link to={`/events/${firstEvent.id}`}>
-                            {firstEvent.title}
-                        </Link>
-                    </>
-                )}
             </nav>
 
             <Routes>
