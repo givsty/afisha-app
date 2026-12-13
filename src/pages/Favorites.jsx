@@ -4,7 +4,7 @@ import { FavoritesContext } from '../context/FavoritesContext'
 
 export default function Favorites() {
     const { eventList } = useContext(FavoritesContext)
-    const favoriteEvents = eventList.filter(event => event.isFavorite)
+    const favoriteEvents = eventList.filter(event => event.isFavorite === true)
 
     return (
         <div>
@@ -12,7 +12,7 @@ export default function Favorites() {
             {favoriteEvents.length > 0 ? (
                 <EventList events={favoriteEvents} />
             ) : (
-                <p>В избранном пока нет мероприятий.</p>
+                <p>Избранных пока нет</p>
             )}
         </div>
     )

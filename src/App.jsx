@@ -74,7 +74,7 @@ function AppContent() {
         setEventValue(initialEventValue)
     }
 
-    const retryResponse = () =>{
+    const retryResponse = () => {
         setErrorsApi('')
         setIsLoadingOrganizers(true)
         setRequestAttempt(attempt => attempt + 1)
