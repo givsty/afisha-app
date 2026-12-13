@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link, Route, Routes } from 'react-router-dom'
 import EventList from './components/EventList'
 import EventForm from './components/EventForm'
 import FavoriteFilter from './components/FavoriteFilter'
@@ -7,6 +8,9 @@ import { validateForm } from './utils/validation'
 import { getUsers } from './utils/api'
 import './App.css'
 import OrganizationList from './components/OrganizationList'
+import Home from './pages/Home'
+import EventDetails from './pages/EventDetails'
+import Favorites from './pages/Favorites'
 
 function App() {
     const [eventList, setEventList] = useState(events)
@@ -29,7 +33,8 @@ function App() {
     const categories = [...new Set(events.map(event => event.category))]
     
     const sortEvents = (sort) => setSelectedSort(sort)
-
+    const firstEvent = eventList[0]
+    
     useEffect(() => {
         getUsers()
             .then(users => setOrganizers(users))
@@ -90,6 +95,39 @@ function App() {
 
     return (
         <div className="container">
+            <nav aria-label="Основная навигация">
+                <Link to="/">Главная</Link>
+                {' · '}
+                <Link to="/favorites">Избранное</Link>
+                {firstEvent && (
+                    <>
+                        {' · '}
+                        <Link to={`/events/${firstEvent.id}`}>
+                            {firstEvent.title}
+                        </Link>
+                    </>
+                )}
+            </nav>
+
+            <Routes>
+                <Route
+                    path="/"
+                    element={<Home /* передай пропсы для афиши */ />}
+                />
+                <Route
+                    path="/events/:id"
+                    element={<EventDetails events={eventList} />}
+                />
+                <Route
+                    path="/favorites"
+                    element={
+                        <Favorites
+                            events={eventList.filter(event => event.isFavorite)}
+                            isFavoriteToggle={isFavoriteToggle}
+                        />
+                    }
+                />
+            </Routes>
             <div className="content">
                 {eventList.length > 0 ? (
                     <>
