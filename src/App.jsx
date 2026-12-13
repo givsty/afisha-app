@@ -1,18 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
-import EventList from './components/EventList'
-import EventForm from './components/EventForm'
-import FavoriteFilter from './components/FavoriteFilter'
 import { events } from './data/events'
 import { validateForm } from './utils/validation'
 import { getUsers } from './utils/api'
 import './App.css'
-import OrganizationList from './components/OrganizationList'
 import Home from './pages/Home'
 import EventDetails from './pages/EventDetails'
 import Favorites from './pages/Favorites'
 
 function App() {
+
     const [eventList, setEventList] = useState(events)
     const [isLoadingOrganizers, setIsLoadingOrganizers] = useState(true)
     const [errorsApi, setErrorsApi] = useState('')
@@ -54,7 +51,7 @@ function App() {
     }
 
     const addEvents = (e) => {
-        const {name, value} = e.target
+        const { name, value } = e.target
 
         setEventValue(previous => ({
             ...previous,
@@ -112,7 +109,23 @@ function App() {
             <Routes>
                 <Route
                     path="/"
-                    element={<Home /* передай пропсы для афиши */ />}
+                    element={
+                        <Home
+                            eventList={eventList}
+                            currentEvents={currentEvents}
+                            errors={errors}
+                            eventValue={eventValue}
+                            handleSubmit={handleSubmit}
+                            addEvents={addEvents}
+                            sortEvents={sortEvents}
+                            sortOptions={sortOptions}
+                            isFavoriteToggle={isFavoriteToggle}
+                            retryResponse={retryResponse}
+                            organizers={organizers}
+                            isLoadingOrganizers={isLoadingOrganizers}
+                            errorsApi={errorsApi}
+                        />
+                    }
                 />
                 <Route
                     path="/events/:id"
@@ -128,38 +141,7 @@ function App() {
                     }
                 />
             </Routes>
-            <div className="content">
-                {eventList.length > 0 ? (
-                    <>
-                        <h1>Afisha - ближайшие мероприятия - {currentEvents.length}</h1>
-                        <p>Показано: {currentEvents.length} из {eventList.length}</p>
-                        <div className="wrapper-content">
-                            <div className="event-controls">
-                                <EventForm
-                                    errors={errors}
-                                    eventValue={eventValue}
-                                    handleSubmit={handleSubmit}
-                                    addEvents={addEvents}
-                                />
-                                <FavoriteFilter sortEvents={sortEvents} sortOptions={sortOptions} />
-                            </div>
-                            <EventList
-                                events={currentEvents}
-                                isFavoriteToggle={isFavoriteToggle}
-                            />
-                            <OrganizationList
-                                retryResponse={retryResponse}
-                                organizers={organizers}
-                                isLoadingOrganizers={isLoadingOrganizers}
-                                errorsApi={errorsApi}
-                            />
-                        </div>
-                    </>
-                ) : (
-                    <h1>Нет мероприятий</h1>
-                )}
-            </div>
-        </div>  
+        </div>
     )
 }
 

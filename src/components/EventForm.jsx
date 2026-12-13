@@ -1,6 +1,14 @@
-export default function EventForm({eventValue, addEvents, handleSubmit, errors}) {
+export default function EventForm({
+    eventValue,
+    addEvents,
+    handleSubmit,
+    errors
+}) {
     return (
-        <form onSubmit={handleSubmit} className="form">
+        <form
+            onSubmit={handleSubmit}
+            className="form"
+        >
             <input 
                 name="title"
                 onChange={addEvents}

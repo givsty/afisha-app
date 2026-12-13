@@ -1,5 +1,14 @@
 import '../styles/event.css'
-export default function EventCard ({ title, date, location, category, description, isFavorite, id, isFavoriteToggle }) {
+export default function EventCard ({
+    title,
+    date,
+    location,
+    category,
+    description,
+    isFavorite,
+    id,
+    isFavoriteToggle
+}) {
     return (
         <div className="event-card">
             <div className="wrapper">

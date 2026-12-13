@@ -1,6 +1,6 @@
 import EventCard from './EventCard'
 
-export default function EventList ({events, isFavoriteToggle}) {
+export default function EventList ({ events, isFavoriteToggle }) {
     return (
         <div className="event-block">
             {events.length === 0 ? (

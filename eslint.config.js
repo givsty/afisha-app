@@ -24,8 +24,23 @@ export default defineConfig([
         rules: {
             '@stylistic/indent': ['error', 4],
             '@stylistic/jsx-first-prop-new-line': ['error', 'multiline'],
-            '@stylistic/jsx-max-props-per-line': ['error', { maximum: { single: 2, multi: 1 } }],
+            '@stylistic/jsx-max-props-per-line': ['error', { maximum: 1 }],
+            '@stylistic/jsx-indent-props': ['error', 4],
             '@stylistic/jsx-closing-bracket-location': ['error', 'line-aligned'],
+        },
+    },
+    {
+        files: ['**/*.jsx'],
+        rules: {
+            '@stylistic/list-style': ['error', {
+                overrides: {
+                    '()': 'off',
+                    '[]': 'off',
+                    '{}': 'off',
+                    '<>': 'off',
+                    ObjectPattern: { singleLine: { maxItems: 2 } },
+                },
+            }],
         },
     },
 ])

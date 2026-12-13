@@ -1,6 +1,11 @@
 import OrganizationCard from "./OrganizationCard"
 
-export default function OrganizationList({organizers, isLoadingOrganizers, errorsApi, retryResponse}) {
+export default function OrganizationList({
+    organizers,
+    isLoadingOrganizers,
+    errorsApi,
+    retryResponse
+}) {
     return (
         <div className="organization-block">
             <h2>Организаторы</h2>
@@ -11,7 +16,12 @@ export default function OrganizationList({organizers, isLoadingOrganizers, error
                     </h3> 
                     <button onClick={retryResponse}>Повторить</button>
                 </> :
-                organizers.map(value => <OrganizationCard value={value} key={value.id}/>)}
+                organizers.map(value => (
+                    <OrganizationCard
+                        value={value}
+                        key={value.id}
+                    />
+                ))}
         </div>
     )
 }

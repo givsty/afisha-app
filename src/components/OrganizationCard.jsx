@@ -1,4 +1,4 @@
-export default function OrganizationCard({value}) {
+export default function OrganizationCard({ value }) {
     return (
         <div>{value.name}</div>
     )
