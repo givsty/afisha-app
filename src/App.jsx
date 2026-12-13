@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
+import { FavoritesContext, FavoritesProvider } from './context/FavoritesContext'
 import { events } from './data/events'
 import { validateForm } from './utils/validation'
 import { getUsers } from './utils/api'
@@ -8,9 +9,8 @@ import Home from './pages/Home'
 import EventDetails from './pages/EventDetails'
 import Favorites from './pages/Favorites'
 
-function App() {
-
-    const [eventList, setEventList] = useState(events)
+function AppContent() {
+    const { eventList, addEvent } = useContext(FavoritesContext)
     const [isLoadingOrganizers, setIsLoadingOrganizers] = useState(true)
     const [errorsApi, setErrorsApi] = useState('')
     const [organizers, setOrganizers] = useState([])
@@ -46,18 +46,14 @@ function App() {
         ...categories.map(category => ({ value: category, label: category }))
     ]
 
-    const isFavoriteToggle = (id) => {
-        setEventList(eventList.map(event => event.id === id ? {...event, isFavorite: !event.isFavorite}: event))
-    }
-
-    const addEvents = (e) => {
-        const { name, value } = e.target
+    const addEvents = (event) => {
+        const { name, value } = event.target
 
         setEventValue(previous => ({
             ...previous,
             [name]: value,
         }))
-        e.preventDefault()
+        event.preventDefault()
     }
 
     const handleSubmit = (event) => {
@@ -74,15 +70,9 @@ function App() {
             title,
             id: crypto.randomUUID(),
         }
-        setEventList([...eventList, newEvent])
+        addEvent(newEvent)
         setEventValue(initialEventValue)
     }
-
-    const currentEvents = eventList.filter(event =>{
-        if(selectedSort === 'all') return true
-        if(selectedSort === 'favorite') return event.isFavorite === true
-        return event.category === selectedSort
-    })
 
     const retryResponse = () =>{
         setErrorsApi('')
@@ -111,15 +101,13 @@ function App() {
                     path="/"
                     element={
                         <Home
-                            eventList={eventList}
-                            currentEvents={currentEvents}
+                            selectedSort={selectedSort}
                             errors={errors}
                             eventValue={eventValue}
                             handleSubmit={handleSubmit}
                             addEvents={addEvents}
                             sortEvents={sortEvents}
                             sortOptions={sortOptions}
-                            isFavoriteToggle={isFavoriteToggle}
                             retryResponse={retryResponse}
                             organizers={organizers}
                             isLoadingOrganizers={isLoadingOrganizers}
@@ -133,16 +121,17 @@ function App() {
                 />
                 <Route
                     path="/favorites"
-                    element={
-                        <Favorites
-                            events={eventList.filter(event => event.isFavorite)}
-                            isFavoriteToggle={isFavoriteToggle}
-                        />
-                    }
+                    element={<Favorites />}
                 />
             </Routes>
         </div>
     )
 }
 
-export default App
+export default function App() {
+    return (
+        <FavoritesProvider>
+            <AppContent />
+        </FavoritesProvider>
+    )
+}

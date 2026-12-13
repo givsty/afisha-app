@@ -1,15 +1,23 @@
-import '../styles/event.css'
+import { useContext } from 'react'
 import { Link } from 'react-router-dom'
-export default function EventCard ({
-    title,
-    date,
-    location,
-    category,
-    description,
-    isFavorite,
-    id,
-    isFavoriteToggle
-}) {
+import { FavoritesContext } from '../context/FavoritesContext'
+import '../styles/event.css'
+
+export default function EventCard({ id }) {
+    const { eventList, isFavoriteToggle } = useContext(FavoritesContext)
+    const event = eventList.find(item => item.id === id)
+
+    if (!event) return null
+
+    const {
+        title,
+        date,
+        location,
+        category,
+        description,
+        isFavorite
+    } = event
+
     return (
         <div className="event-card">
             <div className="wrapper">

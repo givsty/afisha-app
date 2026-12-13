@@ -1,23 +1,30 @@
+import { useContext } from 'react'
 import EventList from '../components/EventList'
 import EventForm from '../components/EventForm'
 import FavoriteFilter from '../components/FavoriteFilter'
 import OrganizationList from '../components/OrganizationList'
+import { FavoritesContext } from '../context/FavoritesContext'
 
 export default function Home({
-    eventList,
-    currentEvents,
+    selectedSort,
     errors,
     eventValue,
     handleSubmit,
     addEvents,
     sortEvents,
     sortOptions,
-    isFavoriteToggle,
     retryResponse,
     organizers,
     isLoadingOrganizers,
     errorsApi,
 }) {
+    const { eventList } = useContext(FavoritesContext)
+    const currentEvents = eventList.filter(event => {
+        if (selectedSort === 'all') return true
+        if (selectedSort === 'favorite') return event.isFavorite === true
+        return event.category === selectedSort
+    })
+
     return (
         <div className="content">
             {eventList.length > 0 ? (
@@ -37,10 +44,7 @@ export default function Home({
                                 sortOptions={sortOptions}
                             />
                         </div>
-                        <EventList
-                            events={currentEvents}
-                            isFavoriteToggle={isFavoriteToggle}
-                        />
+                        <EventList events={currentEvents} />
                         <OrganizationList
                             retryResponse={retryResponse}
                             organizers={organizers}

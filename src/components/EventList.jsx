@@ -1,6 +1,6 @@
 import EventCard from './EventCard'
 
-export default function EventList ({ events, isFavoriteToggle }) {
+export default function EventList({ events }) {
     return (
         <div className="event-block">
             {events.length === 0 ? (
@@ -9,8 +9,7 @@ export default function EventList ({ events, isFavoriteToggle }) {
                 events.map(event => (
                     <EventCard
                         key={event.id}
-                        {...event}
-                        isFavoriteToggle={isFavoriteToggle}
+                        id={event.id}
                     />
                 ))
             )}

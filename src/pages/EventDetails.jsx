@@ -8,6 +8,6 @@ export default function EventDetails({ events }) {
     if (!event) return <h1>Мероприятие не найдено</h1>
 
     return (
-        <EventCard {...event} />
+        <EventCard id={event.id} />
     )
 }
