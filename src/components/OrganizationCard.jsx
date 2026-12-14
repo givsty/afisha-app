@@ -1,6 +1,8 @@
 export default function OrganizationCard({ value }) {
     return (
-        <div>{value.name}</div>
+        <article>  
+            <p>{value.name}</p>
+        </article>
     )
 }
 

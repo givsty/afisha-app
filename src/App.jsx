@@ -81,39 +81,42 @@ function AppContent() {
 
     return (
         <div className="container">
-            <nav aria-label="Основная навигация">
-                <Link to="/">Главная</Link>
-                <Link to="/favorites">Избранное</Link>
-            </nav>
-
-            <Routes>
-                <Route
-                    path="/"
-                    element={
-                        <Home
-                            selectedSort={selectedSort}
-                            errors={errors}
-                            eventValue={eventValue}
-                            handleSubmit={handleSubmit}
-                            addEvents={addEvents}
-                            sortEvents={sortEvents}
-                            sortOptions={sortOptions}
-                            retryResponse={retryResponse}
-                            organizers={organizers}
-                            isLoadingOrganizers={isLoadingOrganizers}
-                            errorsApi={errorsApi}
-                        />
-                    }
-                />
-                <Route
-                    path="/events/:id"
-                    element={<EventDetails events={eventList} />}
-                />
-                <Route
-                    path="/favorites"
-                    element={<Favorites />}
-                />
-            </Routes>
+            <header>
+                <nav aria-label="Основная навигация">
+                    <Link to="/">Главная</Link>
+                    <Link to="/favorites">Избранное</Link>
+                </nav>
+            </header>
+            <main>
+                <Routes>
+                    <Route
+                        path="/"
+                        element={
+                            <Home
+                                selectedSort={selectedSort}
+                                errors={errors}
+                                eventValue={eventValue}
+                                handleSubmit={handleSubmit}
+                                addEvents={addEvents}
+                                sortEvents={sortEvents}
+                                sortOptions={sortOptions}
+                                retryResponse={retryResponse}
+                                organizers={organizers}
+                                isLoadingOrganizers={isLoadingOrganizers}
+                                errorsApi={errorsApi}
+                            />
+                        }
+                    />
+                    <Route
+                        path="/events/:id"
+                        element={<EventDetails events={eventList} />}
+                    />
+                    <Route
+                        path="/favorites"
+                        element={<Favorites />}
+                    />
+                </Routes>
+            </main>
         </div>
     )
 }
