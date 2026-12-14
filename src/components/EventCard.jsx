@@ -2,7 +2,7 @@ import { useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { FavoritesContext } from '../context/FavoritesContext'
 import { memo } from 'react'
-import '../styles/event.css'
+import { Button, Card, CardContent, Typography } from '@mui/material'
 
 function EventCard({ id }) {
     const { eventList, isFavoriteToggle } = useContext(FavoritesContext)
@@ -20,23 +20,46 @@ function EventCard({ id }) {
     } = event
 
     return (
-        <div className="event-card">
-            <article className="wrapper">
-                <Link to={`/events/${id}`}>
-                    <article>
-                        <h2>{title}</h2>
-                        <p>{category}</p>
-                        <span>{date}</span>
-                        <span>{location}</span>
-                        <span>{description}</span>
-                    </article>
+        <Card
+            component="article"
+            variant="outlined"
+        >
+            <CardContent>
+                <Link
+                    to={`/events/${id}`}
+                    style={{ display: 'block' }}
+                >
+                    <Typography
+                        component="h2"
+                        variant="h6"
+                    >
+                        {title}
+                    </Typography>
+                    <Typography variant="body2">{category}</Typography>
+                    <Typography variant="body2">{date} · {location}</Typography>
+                    <Typography variant="body2">{description}</Typography>
                 </Link>
-                <button onClick={() => isFavoriteToggle(id)}>
-                    {!isFavorite ? "Добавить в избранное" : "Убрать из избранного"}
-                </button>
-                {isFavorite && 'В избранном'}
-            </article>
-        </div>
+
+                <Button
+                    type="button"
+                    variant={isFavorite ? 'outlined' : 'contained'}
+                    color={isFavorite ? 'secondary' : 'primary'}
+                    onClick={() => isFavoriteToggle(id)}
+                    sx={{ mt: 2 }}
+                >
+                    {isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+                </Button>
+
+                {isFavorite && (
+                    <Typography
+                        variant="body2"
+                        sx={{ mt: 1 }}
+                    >
+                        В избранном
+                    </Typography>
+                )}
+            </CardContent>
+        </Card>
     )
 }
 

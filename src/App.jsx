@@ -8,6 +8,7 @@ import './App.css'
 import Home from './pages/Home'
 import EventDetails from './pages/EventDetails'
 import Favorites from './pages/Favorites'
+import { AppBar, Toolbar, Typography } from '@mui/material'
 
 function AppContent() {
     const { eventList, addEvent } = useContext(FavoritesContext)
@@ -81,12 +82,31 @@ function AppContent() {
 
     return (
         <div className="container">
-            <header>
-                <nav aria-label="Основная навигация">
-                    <Link to="/">Главная</Link>
-                    <Link to="/favorites">Избранное</Link>
-                </nav>
-            </header>
+            <AppBar>
+                
+                <Toolbar
+                    aria-label="Основная навигация"
+                    sx={{
+                        gap: 3,
+                        '& a[href]:focus-visible': { outlineColor: 'currentColor' },
+                    }}
+                >
+                    <Typography
+                        component={Link}
+                        to='/'
+                        color='inherit'
+                    >
+                        Главная
+                    </Typography>
+                    <Typography
+                        component={Link}
+                        to='/favorites'
+                        color='inherit'
+                    >
+                        Избранное
+                    </Typography>
+                </Toolbar>
+            </AppBar>
             <main>
                 <Routes>
                     <Route

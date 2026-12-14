@@ -1,3 +1,5 @@
+import '../styles/event.css'
+
 export default function EventForm({
     eventValue,
     addEvents,
