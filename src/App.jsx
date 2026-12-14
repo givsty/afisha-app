@@ -11,14 +11,17 @@ import Favorites from './pages/Favorites'
 import { AppBar, Toolbar, Typography } from '@mui/material'
 
 function AppContent() {
-    const { eventList, addEvent } = useContext(FavoritesContext)
+    const {
+        eventList,
+        addEvent,
+        showToast
+    } = useContext(FavoritesContext)
     const [isLoadingOrganizers, setIsLoadingOrganizers] = useState(true)
     const [errorsApi, setErrorsApi] = useState('')
     const [organizers, setOrganizers] = useState([])
     const [selectedSort, setSelectedSort] = useState('all')
     const [errors, setErrors] = useState({})
     const [requestAttempt, setRequestAttempt] = useState(0)
-    const showToast = useContext(FavoritesContext)
     const initialEventValue = {
         id: 0,
         title: '',
@@ -83,10 +86,13 @@ function AppContent() {
     }
 
     return (
-        <div className="container">
-            <AppBar>
-                
+        <>
+            <AppBar
+                position="fixed"
+                className="mui-fixed"
+            >
                 <Toolbar
+                    component="nav"
                     aria-label="Основная навигация"
                     sx={{
                         gap: 3,
@@ -109,7 +115,8 @@ function AppContent() {
                     </Typography>
                 </Toolbar>
             </AppBar>
-            <main>
+            <Toolbar aria-hidden="true" />
+            <main className="container">
                 <Routes>
                     <Route
                         path="/"
@@ -139,7 +146,7 @@ function AppContent() {
                     />
                 </Routes>
             </main>
-        </div>
+        </>
     )
 }
 

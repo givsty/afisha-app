@@ -1,5 +1,5 @@
 import '../styles/event.css'
-
+import { Button, Input} from '@mui/material'
 export default function EventForm({
     eventValue,
     addEvents,
@@ -13,7 +13,7 @@ export default function EventForm({
         >
             <label htmlFor="event-title">
                 Заголовок
-                <input
+                <Input
                     id="event-title"
                     name="title"
                     onChange={addEvents}
@@ -28,7 +28,7 @@ export default function EventForm({
             )}
             <label htmlFor="event-date">
                 Дата
-                <input
+                <Input
                     id="event-date"
                     name="date"
                     onChange={addEvents}
@@ -43,7 +43,7 @@ export default function EventForm({
             )}
             <label htmlFor="event-location">
                 Локация
-                <input
+                <Input
                     id="event-location"
                     name="location"
                     onChange={addEvents}
@@ -58,7 +58,7 @@ export default function EventForm({
             )}
             <label htmlFor="event-category">
                 Категория
-                <input
+                <Input
                     id="event-category"
                     name="category"
                     onChange={addEvents}
@@ -68,7 +68,7 @@ export default function EventForm({
             </label>
             <label htmlFor="event-description">
                 Описание
-                <input
+                <Input
                     id="event-description"
                     name="description"
                     onChange={addEvents}
@@ -76,7 +76,14 @@ export default function EventForm({
                     value={eventValue.description}
                 />
             </label>
-            <button>Добавить</button>
+            <Button
+                variant={'contained'}
+                color={'primary'}
+                type="submit"
+                sx={{ mt: 2 }}
+            >
+                Добавить
+            </Button>
         </form>
     )
 }
