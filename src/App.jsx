@@ -18,6 +18,7 @@ function AppContent() {
     const [selectedSort, setSelectedSort] = useState('all')
     const [errors, setErrors] = useState({})
     const [requestAttempt, setRequestAttempt] = useState(0)
+    const showToast = useContext(FavoritesContext)
     const initialEventValue = {
         id: 0,
         title: '',
@@ -71,6 +72,7 @@ function AppContent() {
             id: crypto.randomUUID(),
         }
         addEvent(newEvent)
+        showToast('Мероприятие добавлено')
         setEventValue(initialEventValue)
     }
 

@@ -3,11 +3,10 @@ import { Link } from 'react-router-dom'
 import { FavoritesContext } from '../context/FavoritesContext'
 import { memo } from 'react'
 import { Button, Card, CardContent, Typography } from '@mui/material'
-
 function EventCard({ id }) {
     const { eventList, isFavoriteToggle } = useContext(FavoritesContext)
     const event = eventList.find(item => item.id === id)
-
+    const { showToast } = useContext(FavoritesContext)
     if (!event) return null
 
     const {
@@ -44,7 +43,10 @@ function EventCard({ id }) {
                     type="button"
                     variant={isFavorite ? 'outlined' : 'contained'}
                     color={isFavorite ? 'secondary' : 'primary'}
-                    onClick={() => isFavoriteToggle(id)}
+                    onClick={() => {
+                        isFavoriteToggle(id)
+                        showToast(isFavorite ? 'Удалено из избранного' : 'Добавлено в избранное')
+                    }}
                     sx={{ mt: 2 }}
                 >
                     {isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
