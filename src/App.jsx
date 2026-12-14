@@ -122,6 +122,24 @@ function AppContent() {
 }
 
 export default function App() {
+    useEffect(() => {
+        const page = document.documentElement
+        const handlePointerDown = () => page.setAttribute('data-pointer-focus', '')
+        const handleKeyDown = event => {
+            if (event.key === 'Tab') {
+                page.removeAttribute('data-pointer-focus')
+            }
+        }
+
+        document.addEventListener('pointerdown', handlePointerDown, true)
+        document.addEventListener('keydown', handleKeyDown, true)
+        return () => {
+            document.removeEventListener('pointerdown', handlePointerDown, true)
+            document.removeEventListener('keydown', handleKeyDown, true)
+            page.removeAttribute('data-pointer-focus')
+        }
+    }, [])
+
     return (
         <FavoritesProvider>
             <AppContent />

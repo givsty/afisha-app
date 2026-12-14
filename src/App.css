@@ -9,6 +9,19 @@ body {
     color: #172033;
 }
 
+/* Text inputs can match :focus-visible after a pointer click. */
+:focus-visible:not(.form input),
+:root:not([data-pointer-focus]) .form input:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 3px;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 .container {
     max-width: 1100px;
     margin-inline: auto;
