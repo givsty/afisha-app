@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useMemo } from 'react'
 import EventList from '../components/EventList'
 import EventForm from '../components/EventForm'
 import FavoriteFilter from '../components/FavoriteFilter'
@@ -19,12 +19,14 @@ export default function Home({
     errorsApi,
 }) {
     const { eventList } = useContext(FavoritesContext)
-    const currentEvents = eventList.filter(event => {
-        if (selectedSort === 'all') return true
-        if (selectedSort === 'favorite') return event.isFavorite === true
-        return event.category === selectedSort
-    })
-
+    const currentEvents = useMemo(()=>{
+        eventList.filter(event => {
+            if (selectedSort === 'all') return true
+            if (selectedSort === 'favorite') return event.isFavorite === true
+            return event.category === selectedSort
+        })
+    
+    }, [eventList, selectedSort])
     return (
         <div className="content">
             {eventList.length > 0 ? (
