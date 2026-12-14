@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useState } from 'react'
+import { createContext, useCallback, useState } from 'react'
 import { events } from '../data/events'
 
 export const FavoritesContext = createContext(null)
@@ -7,7 +7,7 @@ export const FavoritesContext = createContext(null)
 export function FavoritesProvider({ children }) {
     const [eventList, setEventList] = useState(events)
 
-    function isFavoriteToggle(id) {
+    const isFavoriteToggle = useCallback((id) => {
         setEventList(previousEvents =>
             previousEvents.map(event =>
                 event.id === id
@@ -15,7 +15,7 @@ export function FavoritesProvider({ children }) {
                     : event
             )
         )
-    }
+    }, [])
 
     function addEvent(newEvent) {
         setEventList(previousEvents => [...previousEvents, newEvent])
