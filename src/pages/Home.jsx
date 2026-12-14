@@ -19,14 +19,12 @@ export default function Home({
     errorsApi,
 }) {
     const { eventList } = useContext(FavoritesContext)
-    const currentEvents = useMemo(()=>{
+    const currentEvents = useMemo(() =>
         eventList.filter(event => {
             if (selectedSort === 'all') return true
             if (selectedSort === 'favorite') return event.isFavorite === true
             return event.category === selectedSort
-        })
-    
-    }, [eventList, selectedSort])
+        }), [eventList, selectedSort])
     return (
         <div className="content">
             {eventList.length > 0 ? (
@@ -42,6 +40,7 @@ export default function Home({
                                 addEvents={addEvents}
                             />
                             <FavoriteFilter
+                                selectedSort={selectedSort}
                                 sortEvents={sortEvents}
                                 sortOptions={sortOptions}
                             />

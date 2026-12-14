@@ -1,8 +1,12 @@
-export default function FavoriteFilter ({ sortEvents, sortOptions }) {
+export default function FavoriteFilter({
+    selectedSort,
+    sortEvents,
+    sortOptions,
+}) {
 
     return (
         <select 
-            defaultValue='Сортировка по'
+            value={selectedSort}
             onChange={e => sortEvents(e.target.value)}
         >   
             {sortOptions.map(({ value, label }) =>
