@@ -1,9 +1,10 @@
 import { useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { FavoritesContext } from '../context/FavoritesContext'
+import { memo } from 'react'
 import '../styles/event.css'
 
-export default function EventCard({ id }) {
+function EventCard({ id }) {
     const { eventList, isFavoriteToggle } = useContext(FavoritesContext)
     const event = eventList.find(item => item.id === id)
 
@@ -36,3 +37,5 @@ export default function EventCard({ id }) {
         </div>
     )
 }
+
+export default memo(EventCard)
